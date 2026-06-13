@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "TabletopState": {
+      "title": "TabletopState",
+      "description": "Global state of the virtual sandbox board, including card positions, scores and player slots",
+      "type": "object",
+      "properties": {
+        "cards": {
+          "type": "string",
+          "description": "Array of active card items with coordinate placements"
+        },
+        "players": {
+          "type": "string",
+          "description": "Mapping of player slots to active user profile information and manual counters"
+        },
+        "lastUpdatedBy": {
+          "type": "string",
+          "description": "UID or player code of the active editor who issued this revision"
+        },
+        "updatedAt": {
+          "type": "number",
+          "description": "Timestamp tracker of latest activity on the table"
+        }
+      },
+      "required": [
+        "cards",
+        "players",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/tabletops/{roomId}": {
+      "schema": "TabletopState",
+      "description": "Collaborative Virtual Tabletop sandbox game room session containing synced card coordinates and manual tracks"
+    }
+  }
+}
